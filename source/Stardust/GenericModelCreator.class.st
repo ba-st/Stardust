@@ -17,12 +17,15 @@ Class {
 { #category : #'private - asserting' }
 GenericModelCreator class >> assertSizeOf: creators equalsArgumentCountOf: instanceCreationSelector [
 
+  | argumentCount |
+  argumentCount := LanguagePlatform current numberOfArgumentsOf: instanceCreationSelector.
+
   AssertionChecker
-    enforce: [ creators size = instanceCreationSelector numArgs ]
+    enforce: [ creators size = argumentCount ]
     because: [
         'The amount of model creators (<1p>) should match the amount of arguments (<2p>) on the instance creation message: <3p>'
           expandMacrosWith: creators size
-          with: instanceCreationSelector numArgs
+          with: argumentCount
           with: instanceCreationSelector
       ]
     raising: InstanceCreationFailed
